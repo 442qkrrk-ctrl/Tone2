@@ -182,7 +182,14 @@
   }
   .cheer-btn:disabled{opacity:.45; cursor:default;}
   .cheer-btn:active:not(:disabled){opacity:.8;}
-  .wall{margin-top:34px; border-top:1px solid var(--ink);}
+  .wall{
+    margin-top:34px; border-top:1px solid var(--ink);
+    max-height:min(680px, 72vh); overflow-y:auto; overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch; padding-right:6px;
+    scrollbar-width:thin; scrollbar-color:var(--line) transparent;
+  }
+  .wall::-webkit-scrollbar{width:4px;}
+  .wall::-webkit-scrollbar-thumb{background:var(--line); border-radius:999px;}
   .wall-status{padding:18px 2px; font-size:13.5px; color:var(--faint); text-align:center;}
   .msg{padding:16px 2px; border-bottom:1px solid var(--line-soft);}
   .msg-head{display:flex; justify-content:space-between; align-items:baseline; gap:12px;}
