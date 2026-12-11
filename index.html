@@ -157,9 +157,12 @@
   }
   .president small{font-family:"Noto Sans KR", sans-serif; font-size:11px; letter-spacing:.14em; color:var(--gold); font-weight:700; margin-right:10px;}
   .member-line{
-    margin:20px auto 0; max-width:520px; font-size:15.5px; line-height:1.75; color:#2a2c33; word-break:keep-all;
+    margin:20px auto 0; max-width:100%; font-size:15px; line-height:1.75; color:#2a2c33;
+    display:flex; flex-wrap:wrap; justify-content:center; column-gap:8px; row-gap:2px;
+    padding:0 4px; box-sizing:border-box;
   }
-  .member-line i{font-style:normal; color:var(--gold-soft); padding:0 5px;}
+  .member-line span{white-space:nowrap;}
+  .member-line i{font-style:normal; color:var(--gold-soft);}
 
   /* Cheering */
   .cheer-form{display:grid; gap:22px;}
@@ -484,7 +487,7 @@
 
   /* ---------- members ---------- */
   var MEMBERS = ["선경","진현","지환","성은","혜광","헌호","민지","동균","광진","재욱","지영","성이","현주","재현","이현"];
-  $("#member-line").innerHTML = MEMBERS.map(function(n){ return esc(n); }).join("<i>·</i>");
+  $("#member-line").innerHTML = MEMBERS.map(function(n){ return "<span>" + esc(n) + "</span>"; }).join("<i>·</i>");
 
   /* ---------- cheering wall (Google Sheets) ---------- */
   var ENDPOINT = "https://script.google.com/macros/s/AKfycbxyIrV1BzbMCTXggV8Jc19tg7aMs3ArHH9rRg9QDt14Rkeoye5ljvEzON9NdOx_pQ0n/exec";
