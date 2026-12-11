@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>티원밴드 겨울 공연 초대장</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;600;700;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f7f2e9;
+    --ink:#1a1c22;
+    --muted:#6f6a5e;
+    --faint:#9a9484;
+    --gold:#a98548;
+    --gold-soft:#c9b183;
+    --line:#ddd3bf;
+    --line-soft:#e7dfcd;
+    --paper:#fbf8f1;
+    --bottom-pad:env(safe-area-inset-bottom, 0px);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+    overflow-x:hidden; line-height:1.55;
+    padding-bottom:env(safe-area-inset-bottom, 0px);
+  }
+  a{color:inherit;}
+  button{font:inherit;}
+  ::selection{background:#e8dcc0; color:var(--ink);}
+
+  .wrap{max-width:680px; margin:0 auto; padding:0 22px; width:100%;}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:34px 0 0; text-align:center;}
+  .hero-top{
+    display:flex; justify-content:space-between; align-items:center;
+    font-size:11px; letter-spacing:.28em; font-weight:700; color:var(--ink);
+    padding-bottom:18px; border-bottom:1px solid var(--ink);
+  }
+  .hero-top span:last-child{color:var(--gold); letter-spacing:.22em;}
+  .hero-script{
+    margin:52px 0 14px; font-family:"Noto Serif KR", serif; font-style:italic;
+    font-size:15px; color:var(--gold); letter-spacing:.01em;
+  }
+  .hero h1{
+    margin:0; font-family:"Noto Serif KR", serif; font-weight:900;
+    font-size:clamp(52px, 15vw, 84px); line-height:1.08; letter-spacing:-.01em;
+  }
+  .hero-en{
+    margin:16px 0 0; font-size:13px; letter-spacing:.52em; font-weight:500;
+    color:var(--ink); text-indent:.52em;
+  }
+  .hero-rule{width:44px; height:1px; background:var(--gold); margin:30px auto;}
+  .hero-when{
+    margin:0; font-family:"Noto Serif KR", serif; font-size:19px; font-weight:700; line-height:1.7; word-break:keep-all;
+  }
+  .hero-where{margin:6px 0 0; font-size:15px; color:var(--muted); word-break:keep-all;}
+
+  .count{
+    margin:42px auto 0; max-width:520px;
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    padding:20px 4px 18px;
+  }
+  .count-label{font-size:11px; letter-spacing:.26em; color:var(--faint); font-weight:700; margin:0 0 14px;}
+  .count-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:6px;}
+  .count-cell{text-align:center; min-width:0;}
+  .count-num{
+    font-family:"Noto Serif KR", serif; font-weight:700;
+    font-size:clamp(30px, 9vw, 40px); line-height:1; font-variant-numeric:tabular-nums;
+  }
+  .count-unit{margin-top:7px; font-size:10px; letter-spacing:.22em; color:var(--faint); text-transform:uppercase;}
+  .count-cell + .count-cell{border-left:1px solid var(--line-soft);}
+  .count-note{margin:14px 0 0; font-size:12.5px; color:var(--muted);}
+
+  /* ---------- Sections ---------- */
+  section{padding:56px 0 0;}
+  .sec-head{margin-bottom:26px;}
+  .sec-eyebrow{font-size:11px; letter-spacing:.28em; color:var(--gold); font-weight:700; margin:0 0 8px;}
+  .sec-head h2{margin:0; font-family:"Noto Serif KR", serif; font-weight:900; font-size:26px; line-height:1.3;}
+  .sec-head p{margin:8px 0 0; font-size:14px; color:var(--muted);}
+
+  /* Letter */
+  .letter p{
+    margin:0; font-family:"Noto Serif KR", serif; font-size:16.5px; line-height:2.05;
+    word-break:keep-all; color:#2a2c33;
+  }
+  .letter .sign{
+    margin-top:28px; padding-top:20px; border-top:1px solid var(--line);
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px 16px;
+    font-family:"Noto Serif KR", serif; font-size:14px;
+  }
+  .letter .sign span:last-child{color:var(--faint); font-family:"Noto Sans KR", sans-serif; font-size:11px; letter-spacing:.18em; padding-top:3px;}
+
+  /* Info list */
+  .info-list{border-top:1px solid var(--ink);}
+  .info-row{
+    display:grid; grid-template-columns:76px 1fr; gap:14px;
+    padding:20px 0; border-bottom:1px solid var(--line);
+  }
+  .info-row .k{font-size:12px; letter-spacing:.14em; font-weight:700; color:var(--gold); padding-top:3px;}
+  .info-row .v{font-size:16px; font-weight:700; line-height:1.55; word-break:keep-all;}
+  .info-row .s{margin-top:4px; font-size:13.5px; color:var(--muted); line-height:1.5; word-break:keep-all;}
+  .actions{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:22px;}
+  .btn{
+    display:flex; align-items:center; justify-content:center; min-height:50px;
+    padding:12px 10px; border-radius:999px; border:1px solid var(--ink);
+    background:transparent; color:var(--ink); font-size:14px; font-weight:700;
+    text-decoration:none; cursor:pointer; text-align:center; line-height:1.3;
+  }
+  .btn:active{opacity:.65;}
+  .btn.solid{background:var(--ink); color:var(--bg); border-color:var(--ink);}
+
+  /* Setlist */
+  .team-block{margin-bottom:34px;}
+  .team-block:last-child{margin-bottom:0;}
+  .team-head{display:flex; align-items:center; justify-content:space-between; gap:14px; margin-bottom:4px;}
+  .team-name{margin:0; font-family:"Noto Serif KR", serif; font-size:19px; font-weight:700;}
+  .team-name small{font-family:"Noto Sans KR", sans-serif; font-size:11px; letter-spacing:.14em; font-weight:500; color:var(--faint); margin-left:8px;}
+  .yt-link{
+    display:inline-flex; align-items:center; gap:7px; min-height:44px;
+    font-size:13.5px; font-weight:700; color:#b3261e; text-decoration:none; white-space:nowrap;
+  }
+  .yt-link .play{
+    width:24px; height:17px; border-radius:4px; background:#d93025; flex:none;
+    display:grid; place-items:center;
+  }
+  .yt-link .play::after{content:""; border-left:7px solid #fff; border-top:4.5px solid transparent; border-bottom:4.5px solid transparent; margin-left:1px;}
+  .track-list{
+    list-style:none; margin:0; padding:0;
+    display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); column-gap:22px;
+  }
+  .track-list li{
+    display:grid; grid-template-columns:26px minmax(0,1fr); column-gap:8px;
+    padding:10px 2px; border-bottom:1px solid var(--line-soft); min-width:0;
+  }
+  .track-list .no{
+    grid-row:span 2; font-family:"Noto Serif KR", serif; font-size:13px; color:var(--gold);
+    font-variant-numeric:tabular-nums; padding-top:2px;
+  }
+  .track-list .song{font-size:15px; font-weight:700; line-height:1.4; word-break:keep-all; overflow-wrap:anywhere;}
+  .track-list .artist{font-size:12.5px; color:var(--muted); line-height:1.4; word-break:keep-all; overflow-wrap:anywhere;}
+
+  /* Members */
+  .members{text-align:center;}
+  .president{
+    display:inline-flex; align-items:center; justify-content:center;
+    min-height:48px; padding:10px 26px; border-radius:999px;
+    border:1.5px solid var(--gold); color:var(--ink);
+    font-family:"Noto Serif KR", serif; font-size:17px; font-weight:700;
+  }
+  .president small{font-family:"Noto Sans KR", sans-serif; font-size:11px; letter-spacing:.14em; color:var(--gold); font-weight:700; margin-right:10px;}
+  .member-line{
+    margin:20px auto 0; max-width:520px; font-size:15.5px; line-height:1.75; color:#2a2c33; word-break:keep-all;
+  }
+  .member-line i{font-style:normal; color:var(--gold-soft); padding:0 5px;}
+
+  /* Cheering */
+  .cheer-form{display:grid; gap:22px;}
+  .field label{display:block; font-size:11px; letter-spacing:.2em; font-weight:700; color:var(--faint); margin-bottom:4px;}
+  .field input, .field textarea{
+    width:100%; border:0; border-bottom:1px solid var(--line); border-radius:0;
+    background:transparent; color:var(--ink); font:inherit; font-size:16px;
+    padding:10px 2px 12px; outline:none; resize:vertical;
+    -webkit-appearance:none; appearance:none;
+  }
+  .field input:focus, .field textarea:focus{border-bottom-color:var(--gold);}
+  .field input::placeholder, .field textarea::placeholder{color:#bdb5a0; font-size:15px;}
+  .cheer-btn{
+    min-height:54px; border:0; border-radius:999px; cursor:pointer;
+    background:var(--ink); color:var(--bg); font-size:15px; font-weight:700; letter-spacing:.02em;
+    width:100%;
+  }
+  .cheer-btn:disabled{opacity:.45; cursor:default;}
+  .cheer-btn:active:not(:disabled){opacity:.8;}
+  .wall{margin-top:34px; border-top:1px solid var(--ink);}
+  .wall-status{padding:18px 2px; font-size:13.5px; color:var(--faint); text-align:center;}
+  .msg{padding:16px 2px; border-bottom:1px solid var(--line-soft);}
+  .msg-head{display:flex; justify-content:space-between; align-items:baseline; gap:12px;}
+  .msg b{font-size:13.5px; color:var(--ink);}
+  .msg time{font-size:11.5px; color:var(--faint); flex:none;}
+  .msg p{margin:4px 0 0; font-size:14.5px; line-height:1.5; color:#34363d; word-break:keep-all; white-space:pre-wrap;}
+
+  footer{padding:64px 0 8px; text-align:center;}
+  footer .fscript{font-family:"Noto Serif KR", serif; font-style:italic; color:var(--gold); font-size:15px; margin:0;}
+  footer .fline{width:36px; height:1px; background:var(--line); margin:18px auto;}
+  footer p:last-child{margin:0; font-size:12px; color:var(--faint); line-height:1.8;}
+
+  /* Bottom nav */
+  .bnav{
+    position:fixed; left:0; right:0; bottom:0; z-index:50;
+    padding-bottom:var(--bottom-pad);
+    background:rgba(247,242,233,.96); border-top:1px solid var(--line);
+  }
+  .bnav-in{max-width:680px; margin:0 auto; display:grid; grid-template-columns:repeat(3,1fr);}
+  .bnav a{
+    display:flex; align-items:center; justify-content:center; min-height:52px;
+    text-decoration:none; font-size:13px; font-weight:700; color:var(--muted); padding:10px 4px;
+  }
+  .bnav a:active{color:var(--gold);}
+
+  #toast{
+    position:fixed; left:50%; bottom:calc(20px + var(--bottom-pad)); transform:translate(-50%,12px);
+    z-index:80; opacity:0; pointer-events:none; transition:opacity .25s ease, transform .25s ease;
+    background:var(--ink); color:var(--bg); font-size:13.5px; font-weight:700;
+    padding:12px 20px; border-radius:999px; max-width:92vw; text-align:center;
+  }
+  #toast.show{opacity:1; transform:translate(-50%,0);}
+
+  @media (max-width:380px){
+    .wrap{padding:0 18px;}
+    .info-row{grid-template-columns:64px 1fr; gap:10px;}
+    .track-list .artist{max-width:38%;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- ================= HERO ================= -->
+  <header class="hero">
+    <div class="hero-top"><span>T1 BAND</span><span>2026 WINTER</span></div>
+    <p class="hero-script">2026 Winter, colored with Rocksound</p>
+    <h1>티원밴드</h1>
+    <p class="hero-en">WINTER CONCERT</p>
+    <div class="hero-rule" aria-hidden="true"></div>
+    <p class="hero-when">2026년 12월 19일 토요일, 오후 6시</p>
+    <p class="hero-where">창원 위너스 라이브펍</p>
+
+    <div class="count" role="timer" aria-label="공연까지 남은 시간">
+      <p class="count-label">COUNTDOWN</p>
+      <div class="count-grid">
+        <div class="count-cell"><div class="count-num" id="cd-d">--</div><div class="count-unit">Days</div></div>
+        <div class="count-cell"><div class="count-num" id="cd-h">--</div><div class="count-unit">Hours</div></div>
+        <div class="count-cell"><div class="count-num" id="cd-m">--</div><div class="count-unit">Mins</div></div>
+        <div class="count-cell"><div class="count-num" id="cd-s">--</div><div class="count-unit">Secs</div></div>
+      </div>
+      <p class="count-note" id="dday-note">공연까지 남은 시간을 계산하고 있어요</p>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= LETTER ================= -->
+    <section aria-label="초대의 글">
+      <div class="sec-head">
+        <p class="sec-eyebrow">INVITATION</p>
+        <h2>초대의 글</h2>
+      </div>
+      <div class="letter">
+        <p>차가운 겨울바람이 불어오는 12월,<br />
+        한 해를 따뜻하고 뜨겁게 마무리하기 위해<br />
+        티원밴드가 겨울 정기공연을 준비했습니다.<br /><br />
+        열정 가득한 사운드와 익숙한 멜로디 속에서<br />
+        함께 노래하고 즐기는 잊지 못할 밤에<br />
+        소중한 여러분을 초대합니다.</p>
+        <div class="sign"><span>회장 이영호 및 티원밴드 멤버 일동</span><span>2026 WINTER · CHANGWON</span></div>
+      </div>
+    </section>
+
+    <!-- ================= INFO ================= -->
+    <section id="sec-info" aria-label="일시와 장소">
+      <div class="sec-head">
+        <p class="sec-eyebrow">INFORMATION</p>
+        <h2>일시와 장소</h2>
+      </div>
+      <div class="info-list">
+        <div class="info-row">
+          <span class="k">일시</span>
+          <div>
+            <p class="v" style="margin:0;">12월 19일 (토) 오후 6시</p>
+            <p class="s" style="margin-top:5px;">입장 시작 — 오후 5시 30분부터</p>
+          </div>
+        </div>
+        <div class="info-row">
+          <span class="k">장소</span>
+          <div>
+            <p class="v" style="margin:0;">위너스 라이브펍</p>
+            <p class="s">경남 창원시 성산구 용지로 70, 2층</p>
+          </div>
+        </div>
+        <div class="info-row">
+          <span class="k">입장</span>
+          <div>
+            <p class="v" style="margin:0;">무료 입장 · 다과 무료 제공</p>
+            <p class="s">초대권인 형광 팔찌가 없으면 입장이 불가합니다. 오실 때 꼭 지참해 주세요.</p>
+          </div>
+        </div>
+        <div class="info-row">
+          <span class="k">주차</span>
+          <div>
+            <p class="v" style="margin:0;">성원그랜드오피스텔 주차장</p>
+            <p class="s">상가 주차장 이용 시 2시간 무료 지원됩니다. 주말 저녁에는 대중교통 이용을 권장드립니다.</p>
+          </div>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://map.naver.com/p/search/창원시%20성산구%20용지로%2070" target="_blank" rel="noopener noreferrer">네이버 지도</a>
+        <a class="btn" href="https://map.kakao.com/link/search/창원시 성산구 용지로 70" target="_blank" rel="noopener noreferrer">카카오맵</a>
+        <button class="btn" type="button" id="btn-copy">주소 복사</button>
+        <button class="btn solid" type="button" id="btn-cal">캘린더 등록</button>
+      </div>
+    </section>
+
+    <!-- ================= SETLIST ================= -->
+    <section id="sec-setlist" aria-label="공연 셋리스트">
+      <div class="sec-head">
+        <p class="sec-eyebrow">SETLIST</p>
+        <h2>공연 셋리스트</h2>
+        <p>훼미리 11곡 · 오찻물 11곡 — 총 22곡</p>
+      </div>
+      <div id="teams"></div>
+    </section>
+
+    <!-- ================= MEMBERS ================= -->
+    <section aria-label="함께하는 멤버">
+      <div class="sec-head">
+        <p class="sec-eyebrow">LINEUP</p>
+        <h2>함께하는 멤버</h2>
+      </div>
+      <div class="members">
+        <span class="president"><small>회장</small>이영호</span>
+        <p class="member-line" id="member-line"></p>
+      </div>
+    </section>
+
+    <!-- ================= CHEERING ================= -->
+    <section id="sec-cheer" aria-label="응원 한마디">
+      <div class="sec-head">
+        <p class="sec-eyebrow">CHEERING</p>
+        <h2>응원 한마디</h2>
+        <p>남겨주신 응원은 공연 준비에 큰 힘이 됩니다.</p>
+      </div>
+      <form class="cheer-form" id="cheer-form" novalidate>
+        <div class="field">
+          <label for="cheer-name">이름</label>
+          <input id="cheer-name" type="text" maxlength="20" placeholder="성함 또는 닉네임" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="cheer-msg">응원 메시지</label>
+          <textarea id="cheer-msg" rows="3" maxlength="300" placeholder="티원밴드에게 응원 메시지를 남겨주세요"></textarea>
+        </div>
+        <button class="cheer-btn" type="submit" id="cheer-btn">응원 남기기</button>
+      </form>
+      <div class="wall" id="wall" aria-live="polite">
+        <p class="wall-status" id="wall-status">응원 글을 불러오는 중이에요…</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p class="fscript">2026 Winter, colored with Rocksound</p>
+    <div class="fline" aria-hidden="true"></div>
+    <p>© 2026 T1 BAND<br />2026. 12. 19 (토) 오후 6시 · 창원 위너스 라이브펍</p>
+  </footer>
+</div>
+
+<nav class="bnav" aria-label="빠른 이동">
+  <div class="bnav-in">
+    <a href="#sec-info">일시 · 장소</a>
+    <a href="#sec-setlist">셋리스트</a>
+    <a href="#sec-cheer">응원 한마디</a>
+  </div>
+</nav>
+
+<div id="toast" role="status"></div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(s, c){ return (c||document).querySelector(s); };
+  var $$ = function(s, c){ return Array.prototype.slice.call((c||document).querySelectorAll(s)); };
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function pad(n){ return String(n).padStart(2, "0"); }
+
+  /* ---------- toast ---------- */
+  var toastEl = $("#toast"), toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 2600);
+  }
+
+  /* ---------- countdown ---------- */
+  var target = new Date("2026-12-19T18:00:00+09:00").getTime();
+  function tick(){
+    var diff = target - Date.now();
+    var note = $("#dday-note");
+    if (diff <= 0){
+      $("#cd-d").textContent = "00"; $("#cd-h").textContent = "00";
+      $("#cd-m").textContent = "00"; $("#cd-s").textContent = "00";
+      note.textContent = "공연이 시작되었습니다. 위너스 라이브펍에서 만나요.";
+      return;
+    }
+    var d = Math.floor(diff / 86400000);
+    var h = Math.floor(diff % 86400000 / 3600000);
+    var m = Math.floor(diff % 3600000 / 60000);
+    var s = Math.floor(diff % 60000 / 1000);
+    $("#cd-d").textContent = pad(d); $("#cd-h").textContent = pad(h);
+    $("#cd-m").textContent = pad(m); $("#cd-s").textContent = pad(s);
+    note.textContent = "D-" + d + " · 2026년 12월 19일 토요일 오후 6시";
+  }
+  tick(); setInterval(tick, 1000);
+
+  /* ---------- copy address ---------- */
+  $("#btn-copy").addEventListener("click", function(){
+    var text = "경남 창원시 성산구 용지로 70 2층 위너스 라이브펍";
+    function done(){ toast("공연장 주소가 복사되었습니다."); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); }
+      catch(e){ toast("복사에 실패했어요. 주소를 직접 복사해 주세요."); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else fallback();
+  });
+
+  /* ---------- calendar (.ics) ---------- */
+  $("#btn-cal").addEventListener("click", function(){
+    var ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//T1 Band//Winter Concert 2026//KO",
+      "BEGIN:VEVENT","DTSTART:20261219T090000Z","DTEND:20261219T120000Z",
+      "SUMMARY:티원밴드 2026 Winter Concert",
+      "LOCATION:위너스 라이브펍 (경남 창원시 성산구 용지로 70 2층)",
+      "DESCRIPTION:2026 Winter, colored with Rocksound - 티원밴드 겨울 정기공연. 입장 17:30부터, 형광 팔찌(초대권) 지참 필수. 주차: 성원그랜드오피스텔 주차장 2시간 무료.",
+      "END:VEVENT","END:VCALENDAR"].join("\r\n");
+    var url = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
+    var a = document.createElement("a");
+    a.href = url; a.download = "t1band_2026_winter_concert.ics";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 800);
+    toast("캘린더 일정 파일이 다운로드되었습니다.");
+  });
+
+  /* ---------- setlist ---------- */
+  var SETLIST = {
+    "훼미리": {
+      yt: "https://youtube.com/playlist?list=PLVYfN7oE8gu0&si=nJp7tnDYIRay4YTv",
+      songs: [
+        ["터치드","Last day"],["유다빈밴드","백일몽"],["이승윤","영웅 수집가"],["더 로즈","Back to me"],
+        ["한로로","자처 + 사랑하게 될 거야"],["데이식스","예뻤어"],["마야","나를 외치다"],["혁오","맛있는 술"],
+        ["너드커넥션","내게만 웃어줘요"],["이소라","Track 8"],["리센느 + 싸이","러브어택 + 챔피온"]
+      ]
+    },
+    "오찻물": {
+      yt: "https://youtube.com/playlist?list=PLy6iw80QjTnxSQ__Gv8NHiL-zD86p-FEK&si=Z_gHyqs7-syt9hgY",
+      songs: [
+        ["디어클라우드","얼음요새"],["한로로","ㅈㅣㅂ"],["이승윤","역성"],["GNR","Sweet Child O' Mine"],
+        ["블랙핑크","불장난"],["YB","박하사탕"],["싸이","어땠을까 + 데칼코마니"],["터치드","Ruby"],
+        ["The Cranberries","Zombie"],["넬","기생충"],["로맨틱펀치","토요일 밤이 좋아"]
+      ]
+    }
+  };
+  $("#teams").innerHTML = Object.keys(SETLIST).map(function(team){
+    var data = SETLIST[team];
+    return '<div class="team-block">' +
+      '<div class="team-head"><h3 class="team-name">' + esc(team) +
+      '<small>' + data.songs.length + ' SONGS</small></h3>' +
+      '<a class="yt-link" href="' + data.yt + '" target="_blank" rel="noopener noreferrer">' +
+      '<span class="play" aria-hidden="true"></span><span>미리 듣기</span></a></div>' +
+      '<ol class="track-list">' + data.songs.map(function(song, i){
+        return '<li><span class="no">' + pad(i + 1) + '</span>' +
+          '<span class="song">' + esc(song[1]) + '</span>' +
+          '<span class="artist">' + esc(song[0]) + '</span></li>';
+      }).join("") + '</ol></div>';
+  }).join("");
+
+  /* ---------- members ---------- */
+  var MEMBERS = ["선경","진현","지환","성은","혜광","헌호","민지","동균","광진","재욱","지영","성이","현주","재현","이현"];
+  $("#member-line").innerHTML = MEMBERS.map(function(n){ return esc(n); }).join("<i>·</i>");
+
+  /* ---------- cheering wall (Google Sheets) ---------- */
+  var ENDPOINT = "https://script.google.com/macros/s/AKfycbxyIrV1BzbMCTXggV8Jc19tg7aMs3ArHH9rRg9QDt14Rkeoye5ljvEzON9NdOx_pQ0n/exec";
+  var CACHE_KEY = "t1band_cheering_2026";
+  var wallEl = $("#wall");
+
+  function fmtTime(t){
+    if (!t) return "";
+    var d = new Date(t);
+    if (isNaN(d.getTime())) return String(t).slice(0, 16);
+    return d.getFullYear() + ". " + pad(d.getMonth() + 1) + ". " + pad(d.getDate()) +
+      " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
+  }
+  function renderWall(list){
+    if (!list || !list.length){
+      wallEl.innerHTML = '<p class="wall-status">아직 응원 글이 없어요. 첫 응원을 남겨주세요.</p>';
+      return;
+    }
+    wallEl.innerHTML = list.map(function(m){
+      return '<div class="msg"><div class="msg-head"><b>' + esc(m.name) + '</b>' +
+        '<time>' + esc(fmtTime(m.time)) + '</time></div><p>' + esc(m.msg) + '</p></div>';
+    }).join("");
+  }
+  function saveCache(list){
+    try { localStorage.setItem(CACHE_KEY, JSON.stringify(list)); } catch(e){}
+  }
+  function loadCache(){
+    try {
+      var raw = localStorage.getItem(CACHE_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch(e){}
+    return null;
+  }
+
+  var cached = loadCache();
+  if (cached && cached.length) renderWall(cached);
+
+  fetch(ENDPOINT, { method: "GET" })
+    .then(function(r){ return r.json(); })
+    .then(function(data){
+      if (data && data.ok && Array.isArray(data.list)){
+        saveCache(data.list);
+        renderWall(data.list);
+      } else if (!cached){
+        wallEl.innerHTML = '<p class="wall-status">응원 글을 불러오지 못했어요. 잠시 후 다시 열어주세요.</p>';
+      }
+    })
+    .catch(function(){
+      if (!cached){
+        wallEl.innerHTML = '<p class="wall-status">응원 글을 불러오지 못했어요. 네트워크를 확인해 주세요.</p>';
+      }
+    });
+
+  $("#cheer-form").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var nameEl = $("#cheer-name"), msgEl = $("#cheer-msg"), btn = $("#cheer-btn");
+    var name = nameEl.value.trim(), msg = msgEl.value.trim();
+    if (!name || !msg){ toast("이름과 응원 메시지를 모두 입력해 주세요."); return; }
+    btn.disabled = true;
+    btn.textContent = "등록 중…";
+    fetch(ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ name: name, msg: msg })
+    })
+    .then(function(r){ return r.json(); })
+    .then(function(data){
+      if (data && data.ok && Array.isArray(data.list)){
+        saveCache(data.list);
+        renderWall(data.list);
+      } else {
+        var cur = loadCache() || [];
+        cur.unshift({ time: new Date().toISOString(), name: name, msg: msg });
+        saveCache(cur);
+        renderWall(cur);
+      }
+      nameEl.value = ""; msgEl.value = "";
+      toast("응원이 등록되었습니다. 감사합니다!");
+    })
+    .catch(function(){
+      toast("등록에 실패했어요. 잠시 후 다시 시도해 주세요.");
+    })
+    .then(function(){
+      btn.disabled = false;
+      btn.textContent = "응원 남기기";
+    });
+  });
+})();
+</script>
+</body>
+</html>
